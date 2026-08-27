@@ -1,0 +1,486 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 32px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.brand {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #bfdbfe;
+    margin-bottom: 7px;
+}
+
+.header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #dbeafe;
+    font-size: 15px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #4ade80;
+    border-radius: 50%;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(30, 55, 90, 0.07);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+.section-title h2 {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.section-title p {
+    color: #718096;
+    font-size: 14px;
+}
+
+
+/* =========================
+   UPLOAD AREA
+========================= */
+
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 15px;
+    background: #f8fafc;
+    padding: 35px;
+    text-align: center;
+    transition: 0.25s;
+}
+
+.upload-area:hover {
+    border-color: #3b82f6;
+    background: #f8fbff;
+}
+
+.upload-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.upload-area h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.upload-area p {
+    color: #718096;
+    font-size: 13px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.choose-btn {
+    margin-top: 20px;
+    padding: 11px 22px;
+    border-radius: 9px;
+    background: white;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.choose-btn:hover {
+    background: #eff6ff;
+}
+
+.upload-btn {
+    margin-top: 12px;
+    padding: 11px 25px;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.22);
+    transition: 0.2s;
+}
+
+.upload-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.selected-file {
+    margin-top: 14px;
+    font-weight: 600;
+    color: #334155 !important;
+}
+
+.upload-status {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   QUESTION AREA
+========================= */
+
+.question-area label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 110px;
+    border: 1px solid #d7dee9;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #172033;
+    outline: none;
+    transition: 0.2s;
+    background: #fafcff;
+}
+
+textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    background: white;
+}
+
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* =========================
+   EXAMPLE QUESTIONS
+========================= */
+
+.example-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.example-questions button {
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.example-questions button:hover {
+    background: #dbeafe;
+}
+
+
+/* =========================
+   ASK BUTTON
+========================= */
+
+.ask-btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(37,99,235,0.22);
+    transition: 0.2s;
+}
+
+.ask-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 9px 20px rgba(37,99,235,0.28);
+}
+
+
+/* =========================
+   LOADING
+========================= */
+
+.loading {
+    margin-top: 25px;
+    padding: 20px;
+    background: #eff6ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid #bfdbfe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================
+   ANSWER
+========================= */
+
+.answer-card,
+.result-card {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.answer-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.answer-box {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    border-left: 4px solid #2563eb;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.error {
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+
+/* =========================
+   RESULT TABLE
+========================= */
+
+.result-table-wrapper {
+    overflow-x: auto;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.result-table th {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 13px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.result-table td {
+    padding: 12px 13px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.result-table tr:hover td {
+    background: #f8fafc;
+}
+
+
+/* =========================
+   UTILITY
+========================= */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+footer span {
+    margin: 0 6px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .upload-area {
+        padding: 25px 15px;
+    }
+
+    .status {
+        align-self: flex-start;
+    }
+}
+.ask-button {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ask-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}

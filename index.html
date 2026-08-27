@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Universal Excel AI Agent</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>📊 Excel AI Agent</h1>
+            <p>Upload your Excel data and ask questions using natural language.</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- UPLOAD SECTION -->
+        <section class="card">
+
+            <h2>📁 Upload Excel File</h2>
+
+            <p class="subtitle">
+                Upload an Excel file to start analysing your data.
+            </p>
+
+            <div class="upload-box">
+
+                <div class="folder-icon">📂</div>
+
+                <h3>Select your Excel file</h3>
+
+                <p>
+                    Supported formats: XLSX, XLS, XLSM, XLTX, XLTM
+                </p>
+
+                <!-- REAL FILE INPUT -->
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".xlsx,.xls,.xlsm,.xltx,.xltm"
+>
+
+<p id="selectedFile" class="selected-file">No file selected</p>
+                    
+
+<button
+                    type="button"
+                    class="upload-btn"
+                    onclick="uploadExcel()"
+>
+                    Upload Excel
+</button>
+
+<p id="uploadStatus" class="upload-status"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASK SECTION -->
+        <section class="card">
+
+            <h2>🤖 Ask Your Data</h2>
+
+            <p class="subtitle">
+                Ask questions about your uploaded Excel file.
+            </p>
+
+            <label for="question">
+                What would you like to know?
+            </label>
+
+            <textarea
+                id="question"
+                placeholder="Example: How many orders are there?"
+            ></textarea>
+
+            <div class="suggestions">
+
+                <button onclick="setQuestion('How many orders are there?')">
+                    How many orders are there?
+                </button>
+
+                <button onclick="setQuestion('What is the highest sales product?')">
+                    Highest sales product?
+                </button>
+
+                <button onclick="setQuestion('What are the total sales?')">
+                    Total sales?
+                </button>
+
+            </div>
+
+            <button
+    type="button"
+    onclick="runExcelQuestion()"
+    style="
+        display:block;
+        width:100%;
+        padding:14px 20px;
+        margin-top:15px;
+        background:#0d6efd;
+        color:white;
+        border:none;
+        border-radius:8px;
+        font-size:16px;
+        font-weight:600;
+        cursor:pointer;
+        text-align:center;
+    "
+>
+    🤖 Ask AI
+</button>
+
+<p id="aiResult"></p>
+
+<script>
+async function runExcelQuestion() {
+
+    const question = document.getElementById("question").value.trim();
+    const resultBox = document.getElementById("aiResult");
+
+    if (!question) {
+        resultBox.textContent = "Please enter a question.";
+        return;
+    }
+
+    resultBox.textContent = "Thinking...";
+
+    try {
+
+        const response = await fetch("http://127.0.0.1:8001/ask", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: question
+            })
+        });
+
+        const data = await response.json();
+
+        console.log(data);
+
+        if (!response.ok) {
+            resultBox.textContent =
+                "Error: " + (data.detail || "Backend error");
+            return;
+        }
+
+        resultBox.textContent =
+            data.answer || JSON.stringify(data.data || data);
+
+    } catch (error) {
+
+        console.error(error);
+
+        resultBox.textContent =
+            "Cannot connect to backend. Make sure FastAPI is running on port 8001.";
+    }
+}
+</script>
+
+            <div id="answer"></div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        Universal Excel AI Agent • FastAPI • Python • Excel Analyzer
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+<script>
+const fileInput = document.getElementById("fileInput");
+const selectedFile = document.getElementById("selectedFile");
+const uploadStatus = document.getElementById("uploadStatus");
+
+fileInput.addEventListener("change", function () {
+    if (this.files.length > 0) {
+        selectedFile.textContent = this.files[0].name;
+    } else {
+        selectedFile.textContent = "No file selected";
+    }
+});
+
+async function uploadExcel() {
+    if (!fileInput.files || fileInput.files.length === 0) {
+        uploadStatus.textContent = "Please choose an Excel file first.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    uploadStatus.textContent = "Uploading...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:8001/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Upload failed");
+        }
+
+        uploadStatus.textContent = "Excel uploaded successfully!";
+        console.log(result);
+
+    } catch (error) {
+        console.error(error);
+        uploadStatus.textContent = "Upload failed: " + error.message;
+    }
+}
+</script>
